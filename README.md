@@ -1,10 +1,14 @@
 # Model-72 for Maschine+
 
-**Circuit-modelled synth** · CreativeCave · v0.1.1 · Linux x86-64 VST3
+**A three-oscillator Minimoog Model D emulation for standalone Maschine+.** CreativeCave ported [sd88me’s Model-72 for MPC and Force](https://github.com/sd88me/mpc-vst-model72) to Linux VST3 and rebuilt the panel around the two Maschine+ displays and eight touch-sensitive encoders.
 
-Three oscillators, a ladder filter and a feedback path for basses, leads and wide unison patches.
+The sound comes from [CA-72 by Idle Foundry](https://github.com/idlefoundry/ca-72). It models an early Model D with the CA3046 oscillator board. Idle Foundry used circuit simulations and measurements from a hardware instrument to develop the real-time models. The MPC version brought those models together in a hybrid engine, which this port retains.
 
-[All instruments](https://github.com/photogeen/creativecave-plugins) · [Download with source](https://github.com/photogeen/maschine-vst-model-72/archive/refs/heads/main.zip) · [Original by sd88me](https://github.com/sd88me/mpc-vst-model72) · [Licence](LICENSE)
+On Maschine+, the MAIN page puts the preset selector, voice mode and filter controls within reach while you play the pads. Seven more pages follow the signal from oscillators and mixer through the filter and envelopes to feedback and stereo placement. The coloured switches and knob pointers follow the encoder values.
+
+CreativeCave v0.1.1 · NativeOS 2.4 · Maschine 3.7.3 · Linux x86-64 VST3
+
+[All instruments](https://github.com/photogeen/creativecave-plugins) · [Download with source](https://github.com/photogeen/maschine-vst-model-72/archive/refs/heads/main.zip) · [Licence](LICENSE)
 
 ## Screens
 
@@ -16,10 +20,6 @@ Three oscillators, a ladder filter and a feedback path for basses, leads and wid
 **OSC**
 
 ![Model-72 OSC](screens/preview-2.png)
-
-**MIXER**
-
-![Model-72 MIXER](screens/preview-3.png)
 
 **FILTER**
 
@@ -47,13 +47,24 @@ Three oscillators, a ladder filter and a feedback path for basses, leads and wid
 
 </details>
 
-These are rendered views of the Maschine+ port. The host draws the top button row and live value text.
+Rendered from the Maschine+ panel artwork. The host adds the top button row and live value text.
 
-Start with **Felt Bass**, turn Cutoff on encoder 5 and raise Emphasis on encoder 6. Switch to MIXER to bring in noise or set oscillator levels. On PATCH, turn on the feedback path and ease up Ext Vol. It feeds the output back internally. There is no external audio input.
+## From a mono bass to a wide unison lead
 
-## Performance and accuracy
+Load **Felt Bass** from the 19 factory sounds. Hold a low pad, close the filter with encoder 5 and bring up Emphasis with encoder 6. Open MIXER and toggle oscillator 2 before turning its level up. This makes it easy to hear how much of the movement comes from the two oscillators beating against each other.
 
-**LO** runs the light model with mono, poly and unison modes. **HI** puts the circuit filter into a single voice. The filter tables build in the background. Use LO if you need more voices or if your project is close to its CPU limit.
+Back on MAIN, choose **LO**, switch to **UNISON** and raise Voices. On STEREO, add a little Detune and widen the placement. **Entropy** varies component characteristics between voices. For a rougher bass, lower the output level, open PATCH, enable Ext In and the output-to-input patch, then bring up Ext Vol slowly. This is an internal feedback loop. The plug-in has no external audio input.
+
+![Model-72 mixer with separate oscillator and noise switches](screens/preview-3.png)
+
+## How the two quality modes work
+
+| Quality | Voice allocation | Filter and CPU use |
+| --- | --- | --- |
+| **LO** | Mono, poly or unison, up to ten voices | Uses the lighter model. Start here for chords and stacked voices. |
+| **HI** | One voice | Combines the lighter voice model with the circuit filter. Try it on exposed bass and lead lines. |
+
+The circuit filter builds its lookup tables in the background when the instrument loads. If you select HI immediately, the lighter filter plays until the tables are ready. To compare the filters, set LO to mono first and play the same phrase in both modes.
 
 ## Panel guide
 
