@@ -1,0 +1,12 @@
+[package]
+name = "model72"
+version = "0.1.1"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[lib]
+crate-type = ["cdylib","rlib"]
+
+[dependencies]
+ca72-mpc = {path="upstream/engine/ca72-mpc"}
+vst3 = "0.3"
